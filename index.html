@@ -1,757 +1,577 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="description" content="Raya Rohith Yadav. Security analyst in Edinburgh: security operations, vulnerability management, identity and access, GRC and AI security. Defender XDR, Microsoft Sentinel, KQL, Entra ID, ISO 27001 Lead Implementer, EU AI Act. MSc Cyber Security, Privacy and Trust, University of Edinburgh." />
-  <title>Raya Rohith Yadav | Security Analyst: SOC, GRC and AI Security</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --bg: #0A0E1A; --surface: #111827; --surface2: #161F30;
-      --border: #1E2D40; --cyan: #00D4FF; --purple: #7C3AED;
-      --cyan-dim: rgba(0,212,255,0.10); --text: #E2E8F0; --muted: #64748B;
-      --mono: 'JetBrains Mono', monospace; --sans: 'Inter', sans-serif;
-    }
-    html { scroll-behavior: smooth; }
-    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-size: 15px; line-height: 1.7; -webkit-font-smoothing: antialiased; }
-    ::-webkit-scrollbar { width: 4px; }
-    ::-webkit-scrollbar-track { background: var(--bg); }
-    ::-webkit-scrollbar-thumb { background: var(--cyan); border-radius: 2px; }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Raya Rohith Yadav | AI Security and Governance</title>
+<meta name="description" content="Raya Rohith Yadav. AI security, security operations and governance, Edinburgh. MSc Cyber Security, Privacy and Trust, University of Edinburgh." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@600;700;800&family=Inter:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap" rel="stylesheet" />
+<style>
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  :root{
+    --paper:#F6F5F1; --white:#FFFFFF; --ink:#12161B; --soft:#2C333B; --muted:#5E6670;
+    --line:#E2E0D9; --band:#13202C; --accent:#2747C8; --chip:#EEECE6; --green:#2FB36B;
+    --head:'Inter Tight',system-ui,sans-serif; --body:'Inter',system-ui,sans-serif; --script:'Instrument Serif',Georgia,serif;
+    --wrap:1080px; --r:16px;
+    --shadow:0 18px 40px -24px rgba(18,22,27,.35);
+  }
+  html{scroll-behavior:smooth}
+  body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased}
+  a{color:inherit} img{display:block;max-width:100%}
+  .wrap{max-width:var(--wrap);margin:0 auto;padding:0 clamp(20px,4vw,40px)}
+  section[id]{scroll-margin-top:64px}
+  p{color:var(--soft)}
+  .eyebrow{font-family:var(--head);font-size:12px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+  h1,h2,h3{font-family:var(--head);font-weight:800;letter-spacing:-.025em;line-height:1.04}
+  h1{font-size:clamp(3rem,7.2vw,5.6rem)}
+  h2{font-size:clamp(2.2rem,5vw,3.5rem)}
+  h3{font-size:1.2rem;font-weight:700;letter-spacing:-.015em;line-height:1.25}
+  .script{font-family:var(--script);font-style:italic;font-weight:400;letter-spacing:0}
 
-    /* NAV */
-    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; background: rgba(10,14,26,0.95); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); padding: 0 2rem; height: 56px; display: flex; align-items: center; justify-content: space-between; }
-    .nav-logo { font-family: var(--mono); font-size: 14px; color: var(--cyan); letter-spacing: 0.05em; }
-    .nav-logo span { color: var(--muted); }
-    .nav-links { display: flex; gap: 1.5rem; list-style: none; }
-    .nav-links a { font-family: var(--mono); font-size: 12px; color: var(--muted); text-decoration: none; letter-spacing: 0.05em; transition: color 0.2s; }
-    .nav-links a:hover { color: var(--cyan); }
+  /* nav */
+  nav{position:fixed;inset:0 0 auto;z-index:20;height:62px;display:flex;align-items:center;background:rgba(246,245,241,.9);backdrop-filter:blur(12px);border-bottom:1px solid transparent;transition:border-color .3s}
+  nav.scrolled{border-color:var(--line)}
+  nav .wrap{width:100%;display:flex;justify-content:space-between;align-items:center}
+  .brand{font-family:var(--head);font-weight:800;font-size:15px;text-decoration:none}
+  .menu{display:flex;gap:26px;list-style:none;align-items:center}
+  .menu a{font-size:14px;color:var(--muted);text-decoration:none;font-weight:500;transition:color .2s}
+  .menu a:hover,.menu a.on{color:var(--ink)}
+  .menu a.cta{color:#fff;background:var(--ink);padding:8px 16px;border-radius:999px;font-weight:600}
+  .menu a.cta:hover{background:var(--accent)}
 
-    /* HERO */
-    #hero { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 80px 2rem 4rem; position: relative; overflow: hidden; }
-    .hero-grid { position: absolute; inset: 0; background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px); background-size: 48px 48px; opacity: 0.3; mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 40%, transparent 100%); }
-    .hero-inner { position: relative; z-index: 1; max-width: 900px; width: 100%; display: grid; grid-template-columns: 1fr 260px; gap: 3rem; align-items: center; }
-    .hero-text { }
-    .hero-eyebrow { font-family: var(--mono); font-size: 12px; color: var(--cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 1.25rem; display: flex; align-items: center; gap: 0.75rem; }
-    .hero-eyebrow::before { content: ''; display: inline-block; width: 24px; height: 1px; background: var(--cyan); }
-    h1 { font-family: var(--mono); font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 700; line-height: 1.2; color: var(--text); margin-bottom: 0.5rem; }
-    .cursor { display: inline-block; width: 3px; height: 0.9em; background: var(--cyan); margin-left: 4px; vertical-align: middle; animation: blink 1s step-end infinite; }
-    @keyframes blink { 50% { opacity: 0; } }
-    .hero-sub { font-family: var(--mono); font-size: 13px; color: var(--cyan); margin-bottom: 1.25rem; letter-spacing: 0.05em; }
-    .hero-desc { color: var(--muted); font-size: 14px; max-width: 520px; margin-bottom: 2rem; line-height: 1.8; }
-    .hero-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-bottom: 2rem; }
-    .tag { font-family: var(--mono); font-size: 11px; padding: 3px 9px; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); }
-    .tag.active { border-color: var(--cyan); color: var(--cyan); background: var(--cyan-dim); }
-    .hero-cta { display: flex; gap: 0.75rem; flex-wrap: wrap; }
-    .btn { font-family: var(--mono); font-size: 12px; padding: 9px 18px; border-radius: 4px; text-decoration: none; letter-spacing: 0.05em; transition: all 0.2s; display: inline-flex; align-items: center; gap: 6px; }
-    .btn-primary { background: var(--cyan); color: var(--bg); border: 1px solid var(--cyan); font-weight: 700; }
-    .btn-primary:hover { background: transparent; color: var(--cyan); }
-    .btn-ghost { background: transparent; color: var(--text); border: 1px solid var(--border); }
-    .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+  /* buttons */
+  .links{display:flex;gap:10px;flex-wrap:wrap}
+  .pill{font-family:var(--head);font-weight:600;font-size:14px;text-decoration:none;padding:11px 20px;border-radius:999px;border:1.5px solid var(--ink);transition:all .2s;display:inline-flex;align-items:center;gap:8px}
+  .pill.dark{background:var(--ink);color:#fff}
+  .pill:hover{background:var(--ink);color:#fff}
+  .pill.dark:hover{background:var(--accent);border-color:var(--accent)}
+  .pill.sm{font-size:13px;padding:8px 15px}
+  .textlink{font-family:var(--head);font-weight:700;font-size:13.5px;color:var(--accent);text-decoration:none}
+  .textlink:hover{text-decoration:underline}
 
-    /* HERO PHOTO */
-    .hero-photo-wrap { position: relative; }
-    .hero-photo { width: 240px; height: 300px; object-fit: cover; border-radius: 8px; border: 2px solid var(--border); display: block; filter: grayscale(20%); transition: filter 0.3s; }
-    .hero-photo:hover { filter: grayscale(0%); }
-    .hero-photo-wrap::before { content: ''; position: absolute; inset: -6px; border: 1px solid var(--cyan); border-radius: 10px; opacity: 0.3; pointer-events: none; }
+  /* hero */
+  .hero{padding:124px 0 56px}
+  .hero-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+  .hero h1 .script{display:block;font-size:.44em;color:var(--accent);margin-top:.18em}
+  .hero .lead{font-size:clamp(16px,1.6vw,18px);max-width:52ch;margin:24px 0 30px}
+  .portrait{position:relative;aspect-ratio:4/5;border-radius:var(--r);overflow:hidden;background:var(--band);box-shadow:var(--shadow)}
+  .portrait img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .portrait figcaption{position:absolute;left:0;right:0;bottom:0;padding:44px 20px 16px;background:linear-gradient(transparent,rgba(10,14,18,.78));color:#fff;font-size:12px;font-family:var(--head);font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+  .focus{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:8px}
+  .focus div{background:var(--white);border:1px solid var(--line);border-radius:14px;padding:20px 22px}
+  .focus b{display:block;font-family:var(--head);font-weight:800;font-size:1.05rem;letter-spacing:-.01em}
+  .focus span{display:block;font-size:14px;color:var(--muted);margin-top:4px}
+  .focus i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:8px;vertical-align:1px}
 
-    /* SECTIONS */
-    section { padding: 5rem 2rem; max-width: 900px; margin: 0 auto; }
-    .section-label { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.4rem; }
-    h2 { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; color: var(--text); margin-bottom: 2.5rem; padding-bottom: 0.75rem; border-bottom: 1px solid var(--border); }
-    h3 { font-family: var(--sans); font-size: 1rem; font-weight: 600; color: var(--text); margin-bottom: 0.25rem; }
+  /* band + panel */
+  .band{margin-top:clamp(64px,8vw,96px);background:var(--band);color:#fff}
+  .band .wrap{padding-top:clamp(56px,7vw,80px);padding-bottom:clamp(40px,5vw,54px)}
+  .band .eyebrow{color:rgba(255,255,255,.6)}
+  .band h2{margin-top:12px}
+  .band h2 .script{color:#B9C8FF}
+  .band p{color:rgba(255,255,255,.78);max-width:58ch;margin-top:14px;font-size:17px}
+  .panel>.wrap{padding-top:clamp(36px,5vw,56px)}
+  .folio{display:flex;justify-content:space-between;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A3A7AC;padding-top:26px;margin-top:40px;border-top:1px solid var(--line)}
 
-    /* ABOUT */
-    .about-grid { display: grid; grid-template-columns: 1fr 200px; gap: 3rem; align-items: start; }
-    .about-text p { color: var(--muted); margin-bottom: 1rem; line-height: 1.8; font-size: 14px; }
-    .about-text p strong { color: var(--text); }
-    .about-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
-    .about-card-item { display: flex; flex-direction: column; margin-bottom: 0.9rem; padding-bottom: 0.9rem; border-bottom: 1px solid var(--border); }
-    .about-card-item:last-child { margin-bottom: 0; padding-bottom: 0; border-bottom: none; }
-    .about-card-label { font-family: var(--mono); font-size: 10px; color: var(--muted); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 2px; }
-    .about-card-value { font-size: 12px; color: var(--text); }
-    .about-card-value a { color: var(--cyan); text-decoration: none; }
+  /* about */
+  .intro{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px)}
+  .intro h3{font-size:clamp(1.8rem,3.3vw,2.4rem);font-weight:800;letter-spacing:-.025em;line-height:1.05}
+  .intro h3 .script{display:block;font-size:.62em;color:var(--accent);margin-top:4px}
+  .intro p+p{margin-top:14px}
+  .intro p b{color:var(--ink);font-weight:600}
 
-    /* TIMELINE */
-    .timeline { display: flex; flex-direction: column; gap: 1.25rem; }
-    .tl-item { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--cyan); border-radius: 6px; padding: 1.25rem 1.5rem; transition: background 0.2s; }
-    .tl-item:hover { background: var(--surface2); }
-    .tl-meta { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 0.5rem; }
-    .tl-date { font-family: var(--mono); font-size: 11px; color: var(--cyan); }
-    .tl-org { font-size: 13px; color: var(--muted); }
-    .tl-item ul { list-style: none; padding: 0; margin-top: 0.6rem; }
-    .tl-item ul li { color: var(--muted); font-size: 13px; padding: 3px 0 3px 1rem; position: relative; line-height: 1.6; }
-    .tl-item ul li::before { content: '>'; position: absolute; left: 0; color: var(--cyan); }
-    .tl-tags { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.75rem; }
-    .tl-tag { font-family: var(--mono); font-size: 10px; padding: 2px 7px; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); }
+  /* education */
+  .edu{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .card{background:var(--white);border:1px solid var(--line);border-radius:var(--r);transition:transform .25s,box-shadow .25s}
+  .card:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+  .ecard{padding:28px;border-top:4px solid var(--band)}
+  .yr{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .ecard h3{font-size:1.45rem;font-weight:800;letter-spacing:-.02em;margin:10px 0 4px;line-height:1.15}
+  .org{font-size:14px;color:var(--muted);margin-bottom:14px}
+  .ecard p{font-size:15px}
+  .ecard p b,.pcard p b{color:var(--ink);font-weight:600}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
+  .chips span{font-size:12px;font-weight:500;color:var(--soft);background:var(--chip);padding:4px 10px;border-radius:999px}
 
-    /* PROJECTS */
-    .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 1.25rem; }
-    .project-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.4rem; transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column; position: relative; overflow: hidden; }
-    .project-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
-    .project-card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 0.75rem; }
-    .project-icon { font-family: var(--mono); font-size: 10px; color: var(--cyan); background: var(--cyan-dim); border: 1px solid var(--border); padding: 3px 8px; border-radius: 3px; }
-    .project-link { font-family: var(--mono); font-size: 11px; color: var(--muted); text-decoration: none; transition: color 0.2s; }
-    .project-link:hover { color: var(--cyan); }
-    .project-card h3 { font-size: 13px; margin-bottom: 0.4rem; }
-    .project-card p { font-size: 12px; color: var(--muted); line-height: 1.7; flex: 1; }
-    .project-card-tags { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 1rem; }
-    .project-card::after { content: ""; position: absolute; inset: 0; border-radius: 8px; box-shadow: 0 0 0 1px var(--cyan); opacity: 0; transition: opacity 0.3s; pointer-events: none; }
-    .project-card:hover::after { opacity: 1; }
+  /* feature project */
+  .feature{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,4vw,48px);padding:32px}
+  .feature h3{font-size:clamp(1.8rem,3vw,2.4rem);font-weight:800;letter-spacing:-.025em;margin:10px 0 12px;line-height:1.05}
+  .status{display:inline-flex;align-items:center;gap:8px;font-family:var(--head);font-weight:700;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--soft);background:var(--chip);padding:6px 12px;border-radius:999px;margin-top:18px}
+  .status i{width:8px;height:8px;border-radius:50%;background:var(--green);box-shadow:0 0 0 4px rgba(47,179,107,.16)}
+  .tiles{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-content:center}
+  .tiles div{background:var(--paper);border-radius:12px;padding:18px}
+  .tiles b{display:block;font-family:var(--head);font-weight:800;font-size:1.9rem;letter-spacing:-.03em;line-height:1}
+  .tiles span{display:block;font-size:13px;color:var(--muted);margin-top:6px;line-height:1.4}
+  .feature .links{margin-top:22px}
 
-    /* SKILLS */
-    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 1.25rem; }
-    .skill-group { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; }
-    .skill-group-title { font-family: var(--mono); font-size: 11px; color: var(--cyan); letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 0.75rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
-    .skill-list { list-style: none; }
-    .skill-list li { font-size: 13px; color: var(--muted); padding: 3px 0; display: flex; align-items: center; gap: 6px; }
-    .skill-list li::before { content: '▸'; color: var(--cyan); font-size: 10px; }
+  /* project grid */
+  .pgrid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:20px}
+  .pcard{padding:26px;display:flex;flex-direction:column}
+  .pcard .top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+  .badge{font-family:var(--head);font-weight:700;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:var(--chip);color:var(--soft);white-space:nowrap}
+  .badge.live{background:rgba(47,179,107,.12);color:#1E7F4B}
+  .pcard h3{margin:12px 0 8px;font-size:1.3rem;font-weight:800}
+  .pcard p{font-size:14.5px}
+  .pcard .tiles{margin:18px 0 4px}
+  .pcard .tiles div{padding:14px}
+  .pcard .tiles b{font-size:1.45rem}
+  .pcard .tiles span{font-size:12.5px}
+  .pcard .foot{margin-top:auto;padding-top:18px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+  .stack{font-size:12.5px;color:var(--muted)}
 
-    /* ACHIEVEMENTS */
-    .achievements-list { display: flex; flex-direction: column; gap: 1rem; }
-    .achievement-item { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; display: flex; gap: 1rem; align-items: flex-start; transition: border-color 0.2s; }
-    .achievement-item:hover { border-color: var(--cyan); }
-    .achievement-icon { font-family: var(--mono); font-size: 10px; color: var(--bg); background: var(--cyan); padding: 3px 7px; border-radius: 3px; white-space: nowrap; margin-top: 2px; flex-shrink: 0; }
-    .achievement-icon.purple { background: var(--purple); }
-    .achievement-icon.grey { background: var(--muted); }
-    .achievement-text { font-size: 13px; color: var(--muted); line-height: 1.7; }
-    .achievement-text strong { color: var(--text); }
-    .achievement-text a { color: var(--cyan); font-size: 11px; margin-left: 6px; }
+  /* more projects (dropdown) */
+  .more{margin-top:28px;border-top:1px solid var(--line)}
+  .item{border-bottom:1px solid var(--line)}
+  .item>button{all:unset;box-sizing:border-box;width:100%;cursor:pointer;display:grid;grid-template-columns:1fr auto 26px;gap:18px;align-items:center;padding:18px 0}
+  .item>button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
+  .item h3{font-size:1.05rem}
+  .meta{display:block;font-size:13.5px;color:var(--muted);margin-top:2px}
+  .chev{width:10px;height:10px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);justify-self:center;transition:transform .3s;margin-top:-4px}
+  .item.open .chev{transform:rotate(-135deg);margin-top:4px}
+  .drop{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s cubic-bezier(.2,.7,.2,1)}
+  .item.open .drop{grid-template-rows:1fr}
+  .drop>div{overflow:hidden}
+  .drop p{font-size:14.5px;padding:0 40px 20px 0}
+  .drop a{color:var(--accent);font-weight:600;text-decoration:none}
 
-    /* CONFERENCE CARD */
-    .conf-card { background: var(--surface2); border: 1px solid var(--cyan); border-radius: 8px; padding: 1.5rem; display: grid; grid-template-columns: 200px 1fr; gap: 1.5rem; align-items: center; margin-bottom: 1rem; }
-    .conf-card img { width: 100%; border-radius: 6px; border: 1px solid var(--border); }
-    .conf-card-label { font-family: var(--mono); font-size: 10px; color: var(--cyan); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 0.5rem; }
-    .conf-card h3 { font-size: 15px; margin-bottom: 0.5rem; color: var(--text); }
-    .conf-card p { font-size: 13px; color: var(--muted); line-height: 1.7; }
-    .conf-meta { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-top: 0.75rem; }
-    .conf-badge { font-family: var(--mono); font-size: 10px; padding: 3px 8px; border: 1px solid var(--border); border-radius: 3px; color: var(--muted); }
+  /* research */
+  .rgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px}
+  .rcard{overflow:hidden;display:flex;flex-direction:column}
+  .rcard .img{aspect-ratio:1/1;overflow:hidden;background:var(--band)}
+  .rcard .img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+  .rcard:hover .img img{transform:scale(1.03)}
+  .rcard .ph{aspect-ratio:1/1;background:var(--band);color:#fff;display:flex;flex-direction:column;justify-content:flex-end;padding:24px}
+  .rcard .ph b{font-family:var(--head);font-weight:800;font-size:2.6rem;letter-spacing:-.03em;line-height:1}
+  .rcard .ph span{font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.6);margin-top:8px}
+  .rcard .body{padding:22px;display:flex;flex-direction:column;gap:8px;flex:1}
+  .rcard p{font-size:14.5px;flex:1}
+  .rgrid .rcard:first-child .img,.rgrid .rcard:first-child .ph{aspect-ratio:auto;height:330px}
+  .rgrid .rcard .ph{height:330px;aspect-ratio:auto}
 
-    /* CERTS */
-    .certs-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 1rem; }
-    .cert-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1rem; text-align: center; text-decoration: none; transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column; align-items: center; gap: 0.6rem; }
-    .cert-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
-    .cert-card img { width: 60px; height: 60px; object-fit: contain; border-radius: 4px; }
-    .cert-card span { font-size: 11px; color: var(--muted); font-family: var(--mono); text-align: center; line-height: 1.4; }
+  /* experience timeline */
+  .tl{position:relative;padding-left:34px}
+  .tl::before{content:"";position:absolute;left:9px;top:8px;bottom:8px;width:2px;background:var(--line)}
+  .job{position:relative;padding:4px 0 30px}
+  .job::before{content:"";position:absolute;left:-30px;top:10px;width:12px;height:12px;border-radius:50%;background:var(--paper);border:2.5px solid var(--band)}
+  .job.now::before{background:var(--green);border-color:var(--green);box-shadow:0 0 0 5px rgba(47,179,107,.16)}
+  .job .row{display:flex;justify-content:space-between;gap:16px;align-items:baseline;flex-wrap:wrap}
+  .job h3{font-size:1.2rem;font-weight:800}
+  .job .when{font-family:var(--head);font-weight:700;font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .job .org{margin:2px 0 10px}
+  .job ul{list-style:none;max-width:70ch}
+  .job li{font-size:15px;color:var(--soft);padding-left:16px;position:relative}
+  .job li+li{margin-top:5px}
+  .job li::before{content:"";position:absolute;left:0;top:.75em;width:6px;height:2px;background:var(--accent)}
 
-    /* CODING PROFILES */
-    .coding-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 1rem; }
-    .coding-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; text-align: center; text-decoration: none; transition: border-color 0.2s, transform 0.2s; display: flex; flex-direction: column; align-items: center; gap: 0.75rem; }
-    .coding-card:hover { border-color: var(--cyan); transform: translateY(-2px); }
-    .coding-card img { width: 56px; height: 56px; object-fit: contain; border-radius: 4px; }
-    .coding-card span { font-size: 12px; color: var(--muted); font-family: var(--mono); text-align: center; line-height: 1.4; }
+  /* skills */
+  .cols{display:grid;grid-template-columns:repeat(3,1fr);gap:34px 40px}
+  .col h4{font-family:var(--head);font-weight:800;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;padding-bottom:10px;border-bottom:1.5px solid var(--ink);margin-bottom:12px}
+  .col ul{list-style:none}
+  .col li{font-size:14.5px;color:var(--soft);padding:3px 0 3px 16px;position:relative}
+  .col li::before{content:"";position:absolute;left:0;top:.95em;width:5px;height:5px;border-radius:50%;background:var(--muted)}
+  .col li a{color:var(--accent);text-decoration:none;font-weight:500}
+  .col li.wip{color:var(--muted);font-style:italic}
 
-    /* CONTACT */
-    .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
-    .contact-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem; text-decoration: none; transition: border-color 0.2s; display: flex; align-items: center; gap: 1rem; }
-    .contact-card:hover { border-color: var(--cyan); }
-    .contact-icon { font-family: var(--mono); font-size: 11px; color: var(--cyan); background: var(--cyan-dim); padding: 6px 10px; border-radius: 4px; white-space: nowrap; }
-    .contact-text { display: flex; flex-direction: column; }
-    .contact-label { font-size: 11px; color: var(--muted); font-family: var(--mono); }
-    .contact-value { font-size: 13px; color: var(--text); }
+  /* community */
+  .tedx{display:grid;grid-template-columns:1.25fr 1fr;overflow:hidden}
+  .tedx .img{min-height:360px;background:var(--band)}
+  .tedx .img img{width:100%;height:100%;object-fit:cover}
+  .tedx .body{padding:32px;display:flex;flex-direction:column;justify-content:center}
+  .logo-row{display:flex;align-items:center;gap:10px}
+  .logo-row img{width:34px;height:34px;object-fit:contain;border-radius:8px;background:var(--white);border:1px solid var(--line);padding:4px}
+  .tedx h3{font-size:1.7rem;font-weight:800;letter-spacing:-.02em;margin:14px 0 10px;line-height:1.1}
+  .mini{display:flex;gap:28px;margin:20px 0}
+  .mini b{display:block;font-family:var(--head);font-weight:800;font-size:2rem;letter-spacing:-.03em;line-height:1}
+  .mini span{font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+  .cgrid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:20px;margin-top:20px}
+  .ccard{padding:26px}
+  .ccard h3{font-size:1.25rem;font-weight:800;margin:14px 0 8px}
+  .ccard p{font-size:14.5px}
+  .ccard p+p{margin-top:8px}
+  .honours{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:28px}
+  .honours li{border-top:1.5px solid var(--ink);padding-top:12px;font-size:14px;color:var(--muted)}
+  .honours li b{display:block;color:var(--ink);font-weight:600;font-size:15px;margin-bottom:2px}
 
-    /* FOOTER */
-    footer { border-top: 1px solid var(--border); padding: 2rem; text-align: center; font-family: var(--mono); font-size: 11px; color: var(--muted); }
-    footer span { color: var(--cyan); }
+  /* contact */
+  .close{padding:clamp(80px,10vw,120px) 0 40px;text-align:center}
+  .close h2 .script{display:block;font-size:.55em;color:var(--accent);margin-top:6px}
+  .close .mail{display:inline-block;margin:28px 0 22px;font-family:var(--head);font-weight:700;font-size:clamp(1.3rem,3vw,2rem);letter-spacing:-.02em;text-decoration:none;border-bottom:2px solid var(--ink);padding-bottom:2px;transition:color .2s,border-color .2s}
+  .close .mail:hover{color:var(--accent);border-color:var(--accent)}
+  .close .links{justify-content:center}
+  footer{border-top:1px solid var(--line);padding:22px 0 34px}
+  footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-family:var(--head);font-weight:700;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#A3A7AC}
 
-    /* RESPONSIVE */
-    @media (max-width: 700px) {
-      .hero-inner { grid-template-columns: 1fr !important; }
-      .hero-inner > div:last-child { display: none; }
-      .about-grid { grid-template-columns: 1fr; }
-      .contact-grid { grid-template-columns: 1fr; }
-      .conf-card { grid-template-columns: 1fr; }
-      .nav-links { display: none; }
-    }
+  .fade{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease}
+  .fade.in{opacity:1;transform:none}
 
-    /* ANIMATIONS */
-    .fade-in { opacity: 0; transform: translateY(24px); transition: opacity 0.6s ease, transform 0.6s ease; }
-    .fade-in.visible { opacity: 1; transform: translateY(0); }
-    .nav-links a.nav-active { color: var(--cyan); }
-    #particle-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 0; }
-    .terminal-boot { background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 1rem 1.25rem; margin-bottom: 1.5rem; font-family: var(--mono); font-size: 12px; max-width: 480px; }
-    .terminal-line { color: var(--cyan); margin: 2px 0; opacity: 0; animation: fadeline 0.3s forwards; }
-    @keyframes fadeline { to { opacity: 1; } }
-    .stats-row { display: flex; gap: 2rem; flex-wrap: wrap; margin: 1.5rem 0; }
-    .stat-item { display: flex; flex-direction: column; align-items: flex-start; }
-    .stat-number { font-family: var(--mono); font-size: 2rem; font-weight: 700; color: var(--cyan); line-height: 1; }
-    .stat-label { font-family: var(--mono); font-size: 11px; color: var(--muted); letter-spacing: 0.1em; margin-top: 4px; }
-  </style>
+  @media (max-width:920px){
+    .menu li.opt{display:none}
+    .hero-grid,.intro,.feature,.edu,.tedx{grid-template-columns:1fr}
+    .portrait{max-width:420px;aspect-ratio:1/1}
+    .focus,.pgrid,.rgrid,.cgrid,.honours{grid-template-columns:1fr 1fr}
+    .rgrid .rcard:first-child{grid-column:span 2}
+    .cols{grid-template-columns:1fr 1fr}
+    .tedx .img{min-height:260px}
+  }
+  @media (max-width:600px){
+    .focus,.pgrid,.rgrid,.cgrid,.honours,.cols{grid-template-columns:1fr}
+    .rgrid .rcard:first-child{grid-column:auto}
+    .rgrid .rcard .ph,.rgrid .rcard:first-child .img{height:240px}
+    .folio span:nth-child(2){display:none}
+    .feature,.pcard,.ccard,.ecard,.tedx .body{padding:22px}
+  }
+  @media (prefers-reduced-motion:reduce){*{transition:none!important}.fade{opacity:1;transform:none}}
+</style>
 </head>
 <body>
 
-<nav>
-  <div class="nav-logo">raya<span>@rohith</span>:~$</div>
-  <ul class="nav-links">
-    <li><a href="#about">About</a></li>
-    <li><a href="#value">What_I_Do</a></li>
-    <li><a href="#experience">Experience</a></li>
-    <li><a href="#projects">Projects</a></li>
-    <li><a href="#skills">Skills</a></li>
-    <li><a href="#achievements">Research</a></li>
-    <li><a href="#certifications">Certifications</a></li>
-    <li><a href="#education">Education</a></li>
-    <li><a href="#contact">Contact</a></li>
+<nav id="nav"><div class="wrap">
+  <a href="#top" class="brand">Raya Rohith Yadav</a>
+  <ul class="menu">
+    <li class="opt"><a href="#about">About</a></li>
+    <li class="opt"><a href="#education">Education</a></li>
+    <li class="opt"><a href="#projects">Projects</a></li>
+    <li class="opt"><a href="#research">Research</a></li>
+    <li class="opt"><a href="#experience">Experience</a></li>
+    <li class="opt"><a href="#community">Community</a></li>
+    <li><a href="#contact" class="cta">Get in touch</a></li>
   </ul>
-</nav>
+</div></nav>
 
 <!-- HERO -->
-<section id="hero" style="max-width:100%; padding-top:80px;">
-  <canvas id="particle-canvas"></canvas>
-  <div class="hero-grid"></div>
-  <div class="hero-inner">
-    <div class="hero-text">
-      <div class="hero-eyebrow">Edinburgh, United Kingdom</div>
-      <h1 id="hero-title" data-text="Raya Rohith Yadav"><span class="cursor"></span></h1>
-      <div class="hero-sub">// Security Operations &nbsp;&middot;&nbsp; GRC &amp; Identity &nbsp;&middot;&nbsp; AI Security &nbsp;&middot;&nbsp; MSc Cyber Security, Privacy and Trust</div>
-      <p class="hero-desc">Security analyst focused on security operations, vulnerability management and GRC. I triage alerts in Defender XDR and Microsoft Sentinel, investigate account compromise, document incidents for audit, and build detections and vulnerability tooling in Python and KQL. ISO/IEC 27001 Lead Implementer, with research in AI security and governance. Based in Edinburgh, available to start immediately.</p>
-      <div class="stats-row">
-        <div class="stat-item"><span class="stat-number" data-target="2000" data-suffix="+">2000+</span><span class="stat-label">LLM Evaluations</span></div>
-        <div class="stat-item"><span class="stat-number" data-target="13" data-suffix="">13</span><span class="stat-label">Projects</span></div>
-        <div class="stat-item"><span class="stat-number" data-target="3" data-suffix="">3</span><span class="stat-label">Papers &amp; Talks</span></div>
-        <div class="stat-item"><span class="stat-number" data-target="10" data-suffix="+">10+</span><span class="stat-label">Certifications</span></div>
+<header class="hero" id="top">
+  <div class="wrap">
+    <div class="hero-grid">
+      <div class="fade">
+        <div class="eyebrow">Edinburgh, UK</div>
+        <h1 style="margin-top:16px">Raya Rohith Yadav<span class="script">making AI systems safe enough to trust</span></h1>
+        <p class="lead">I work where AI, security and governance meet: red-teaming language models, building detection and response labs, and researching whether the knowledge behind clinical AI can be relied on. MSc Cyber Security, Privacy and Trust, University of Edinburgh.</p>
+        <div class="links">
+          <a href="#projects" class="pill dark">View projects</a>
+          <a href="https://github.com/RayaRohith" class="pill" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://www.linkedin.com/in/raya-rohith-yadav-b71206204/" class="pill" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
       </div>
-      <div class="hero-tags">
-        <span class="tag active">SOC / XDR</span>
-        <span class="tag active">Incident Response</span>
-        <span class="tag active">GRC</span>
-        <span class="tag active">AI Security</span>
-        <span class="tag">Microsoft Sentinel</span>
-        <span class="tag">KQL</span>
-        <span class="tag">Entra ID</span>
-        <span class="tag">ISO 27001</span>
-        <span class="tag">EU AI Act</span>
-      </div>
-      <div class="hero-cta">
-        <a href="Raya_Rohith_Yadav_CV.pdf" class="btn btn-primary" target="_blank">Download CV</a>
-        <a href="mailto:rayarohith09@gmail.com" class="btn btn-ghost">Email me</a>
-        <a href="https://www.linkedin.com/in/raya-rohith-yadav-b71206204/" class="btn btn-ghost" target="_blank">LinkedIn</a>
-        <a href="https://github.com/RayaRohith" class="btn btn-ghost" target="_blank">GitHub</a>
-      </div>
-    </div>
-    <div class="hero-photo-wrap">
-      <img src="images/my prof pic.jpg" alt="Raya Rohith Yadav" class="hero-photo" />
+      <figure class="portrait fade">
+        <img src="images/my prof pic.jpg" alt="Raya Rohith Yadav at his University of Edinburgh graduation" onerror="this.remove()" />
+        <figcaption>Graduation · University of Edinburgh</figcaption>
+      </figure>
     </div>
   </div>
-</section>
+</header>
+
+<div class="wrap fade">
+  <div class="focus">
+    <div><b><i></i>AI security</b><span>LLM red-teaming, prompt injection, RAG integrity</span></div>
+    <div><b><i></i>Security operations</b><span>Sentinel, Defender XDR, KQL detections, incident response</span></div>
+    <div><b><i></i>Governance &amp; privacy</b><span>ISO 27001, EU AI Act, NIST AI RMF, UK GDPR</span></div>
+  </div>
+</div>
 
 <!-- ABOUT -->
-<section id="about" class="fade-in">
-  <div class="section-label">// 01</div>
-  <h2>About_Me</h2>
-  <div class="about-grid">
-    <div class="about-text">
-      <p>I am a security analyst with a research habit. My work sits on two connected tracks, <strong>security operations</strong> and <strong>AI security and governance</strong>, and both come back to one question: how do you know a system is actually safe, and how do you prove it to someone else?</p>
-      <p><strong>In operations</strong>, I triaged Defender XDR alerts and escalated suspicious sign-ins across client Microsoft 365 tenants during my internship at Hacktify, and built a Python tool that cut threat assessment time by 40%. I also built SecOps Tracker, a vulnerability remediation pipeline that cut 18,394 scanner findings to 97 SLA-tracked fixes. I keep those skills sharp in my own Sentinel and FortiGate labs, attacking my own systems and then writing the detections that catch it.</p>
-      <p><strong>In research</strong>, I am building <strong>ClinRAG-Guard</strong>, an open-source framework that checks the knowledge base behind clinical AI before anything is retrieved, flagging outdated guidance, retracted studies and out-of-scope content and mapping each finding to <strong>EU AI Act Article 10</strong>. The question driving it: if regulators are going to rely on AI evaluations as evidence, those evaluations have to be reliable, reproducible and auditable. Today they often are not. I also contributed to the <strong>Nemesys Insights</strong> adversarial evaluation of AI agents in industrial control environments for the AI Safety Fund.</p>
-      <p><strong>In governance</strong>, I am an ISO/IEC 27001:2022 Lead Implementer and have built audit-ready ISMS documentation, Microsoft Purview data classification and DLP, and a supplier due diligence toolkit, so I understand the controls and evidence auditors expect.</p>
-      <p>I learn by building, I write clearly for technical and non-technical readers, and I stay calm when things go wrong. I am looking for a security team in operations, identity and access, GRC or AI security where I can contribute from day one and keep growing.</p>
-    </div>
-    <div class="about-card">
-      <div class="about-card-item">
-        <span class="about-card-label">Status</span>
-        <span class="about-card-value" style="color:var(--cyan)">Open to roles, immediate start</span>
+<section id="about">
+  <div class="band"><div class="wrap fade">
+    <div class="eyebrow">Introduction</div>
+    <h2>Hi, I'm Rohith</h2>
+  </div></div>
+  <div class="panel"><div class="wrap">
+    <div class="intro fade">
+      <div>
+        <h3>Where I started<span class="script">and where I'm heading</span></h3>
+        <p style="margin-top:18px">I trained as an electronics engineer in Chennai, building networks and embedded systems. That led to a master's in cyber security at Edinburgh and a dissertation on how much an attacker can learn from encrypted Tor traffic.</p>
       </div>
-      <div class="about-card-item">
-        <span class="about-card-label">Looking for</span>
-        <span class="about-card-value">SOC, IAM, GRC, Security Engineering and AI Security roles</span>
-      </div>
-      <div class="about-card-item">
-        <span class="about-card-label">Location</span>
-        <span class="about-card-value">Edinburgh, UK. Open to UK and EU relocation</span>
-      </div>
-      <div class="about-card-item">
-        <span class="about-card-label">Work Auth</span>
-        <span class="about-card-value">UK Graduate Visa (to Jan 2028)</span>
-      </div>
-      <div class="about-card-item">
-        <span class="about-card-label">Vetting</span>
-        <span class="about-card-value">BPSS ready</span>
-      </div>
-      <div class="about-card-item">
-        <span class="about-card-label">Email</span>
-        <span class="about-card-value"><a href="mailto:rayarohith09@gmail.com">rayarohith09@gmail.com</a></span>
+      <div>
+        <p>Today my work sits where <b>AI, security and governance</b> meet. I evaluate large language models for unsafe behaviour and data leakage, build security operations labs, and run research on whether the documents behind clinical AI can be trusted.</p>
+        <p>The question I keep coming back to: <b>how do you know an AI system is safe, and how do you show it to someone else?</b> I'm looking for a team in AI security, security operations or GRC, or a research group working on the same question.</p>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- WHAT I DO -->
-<section id="value" class="fade-in">
-  <div class="section-label">// 02</div>
-  <h2>What_I_Bring</h2>
-  <div class="skills-grid">
-    <div class="skill-group">
-      <div class="skill-group-title">Detect and Respond</div>
-      <ul class="skill-list">
-        <li>Alert triage in Defender XDR, Sentinel, SentinelOne and Splunk</li>
-        <li>Account compromise and phishing investigations</li>
-        <li>KQL detections mapped to MITRE ATT&amp;CK</li>
-        <li>Clear escalation and incident write-ups</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Secure AI Systems</div>
-      <ul class="skill-list">
-        <li>LLM evaluation and red-teaming</li>
-        <li>Prompt injection and data leakage testing</li>
-        <li>RAG knowledge base integrity</li>
-        <li>OWASP LLM Top 10 and MITRE ATLAS</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Govern and Assure</div>
-      <ul class="skill-list">
-        <li>ISO 27001 risk registers and SoA</li>
-        <li>EU AI Act and NIST AI RMF mapping</li>
-        <li>Audit evidence, control testing and supplier due diligence</li>
-        <li>Reports for non-technical stakeholders</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- EXPERIENCE -->
-<section id="experience" class="fade-in">
-  <div class="section-label">// 03</div>
-  <h2>Experience</h2>
-  <div class="timeline">
-
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>AI Training Consultant</h3><div class="tl-org">iMerit Technology (Remote, project-based)</div></div>
-        <div class="tl-date">Feb 2026 to Present</div>
-      </div>
-      <ul>
-        <li>Assessed 2,000+ LLM responses for harmful content, unsafe behaviour and sensitive data leakage against a defined risk taxonomy, holding a 90%+ quality score and moving onto more complex task sets</li>
-        <li>Map findings to OWASP LLM Top 10 and MITRE ATLAS and write reproducible, evidence-backed notes that feed directly into client model safety training</li>
-        <li>Handle confidential client data under least-privilege access and documented review procedures</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">LLM Evaluation</span><span class="tl-tag">AI Safety</span><span class="tl-tag">OWASP LLM Top 10</span><span class="tl-tag">MITRE ATLAS</span></div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>Co-Production and Experience Manager</h3><div class="tl-org">TEDxLeith</div></div>
-        <div class="tl-date">Feb 2026 to Oct 2026</div>
-      </div>
-      <ul>
-        <li>Led and organised <em>Alchemy</em>, an independently organised TEDx event with 100 attendees and 11 speakers, delivered under TED licensing rules</li>
-        <li>Managed a team of 15 volunteers across AV, venue logistics and attendee experience, and handled sponsor delivery and Humanitix ticketing</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">Event Leadership</span><span class="tl-tag">Team Management</span><span class="tl-tag">Stakeholder Coordination</span></div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>Security Engineer and Researcher</h3><div class="tl-org">Independent</div></div>
-        <div class="tl-date">Nov 2025 to Present</div>
-      </div>
-      <ul>
-        <li>Building ClinRAG-Guard, an open-source framework that monitors clinical RAG knowledge bases before retrieval; its pre-registered benchmark across 196 documents showed a one-year date rule missed 23% of outdated drug labels while version checks reached 0.995 F1</li>
-        <li>Built a Microsoft Sentinel SOC lab with 4 custom KQL detection rules for brute force, suspicious sign-ins, privilege escalation and lateral movement, mapped to MITRE ATT&amp;CK, with 4 incident reports and runbooks</li>
-        <li>Contributed to the Nemesys Insights adversarial evaluation of AI agents in ICS/OT environments for the AI Safety Fund, probing agent behaviour for hijacking, memory poisoning and privilege escalation paths and mapping findings to MITRE ATLAS</li>
-        <li>Ran attack-and-detect exercises in a FortiGate and FortiAnalyzer lab, exploiting a Drupal RCE (Drupageddon) with Metasploit from Kali and validating that the IPS profile logged and attributed the attack</li>
-        <li>Author AI governance documentation (risk registers, control mappings) aligned to NIST AI RMF, ISO 27001:2022 and the EU AI Act</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">Sentinel</span><span class="tl-tag">KQL</span><span class="tl-tag">FortiGate</span><span class="tl-tag">Metasploit</span><span class="tl-tag">AI Governance</span><span class="tl-tag">ICS/OT</span><span class="tl-tag">Python</span></div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>Cybersecurity Intern</h3><div class="tl-org">Hacktify Cyber Security LLP (Remote)</div></div>
-        <div class="tl-date">Feb 2025 to Mar 2025</div>
-      </div>
-      <ul>
-        <li>Triaged Microsoft Defender XDR alerts and escalated suspicious sign-ins across client Microsoft 365 tenants, following defined procedures</li>
-        <li>Cut threat assessment time by 40% by building a Python tool that enriched indicators of compromise from 4 threat intelligence APIs</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">Defender XDR</span><span class="tl-tag">Microsoft 365</span><span class="tl-tag">Threat Intelligence</span><span class="tl-tag">Python</span></div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>Security Researcher (MSc Dissertation)</h3><div class="tl-org">University of Edinburgh, supervised by Dr Marc Juarez</div></div>
-        <div class="tl-date">2025</div>
-      </div>
-      <ul>
-        <li>Measured how well an attacker can identify websites from encrypted Tor traffic across Tor Browser versions, building the capture, tshark parsing and feature extraction pipeline from raw packet data</li>
-        <li>Trained Random Forest and Linear SVM classifiers: site identification reached 81%, inferring a user's browser configuration reached 86 to 88%, and feature importance analysis explained a drop to 60% after a Tor update</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">Traffic Analysis</span><span class="tl-tag">tshark</span><span class="tl-tag">Python</span><span class="tl-tag">scikit-learn</span><span class="tl-tag">Privacy</span></div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>Cyber Security Intern</h3><div class="tl-org">IBM, via AICTE internship programme (Remote)</div></div>
-        <div class="tl-date">Nov 2024 to Jan 2025</div>
-      </div>
-      <ul>
-        <li>Designed an AI-based malware detection system using Python, Scikit-learn and TensorFlow</li>
-        <li>Analysed network traffic captured in Wireshark to train anomaly detection models, with real-time alerting dashboards in Power BI</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">Python</span><span class="tl-tag">TensorFlow</span><span class="tl-tag">Wireshark</span><span class="tl-tag">Power BI</span></div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>Business Operations and IT Administrator</h3><div class="tl-org">JR Traders (Remote, part-time)</div></div>
-        <div class="tl-date">Jan 2023 to Nov 2025</div>
-      </div>
-      <ul>
-        <li>Administered joiner, mover and leaver access to business email, financial and order records, applying least privilege</li>
-        <li>Managed procurement, stock reconciliation and GST invoicing in TallyPrime and Excel, keeping financial records audit-ready</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">Access Management</span><span class="tl-tag">Least Privilege</span><span class="tl-tag">TallyPrime</span><span class="tl-tag">Financial Records</span></div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>IT Lab Coordinator (Part-Time)</h3><div class="tl-org">Rajalakshmi Engineering College, Anna University</div></div>
-        <div class="tl-date">Jan 2022 to Jun 2023</div>
-      </div>
-      <ul>
-        <li>Kept 200+ Windows and macOS workstations, network switches and embedded hardware running through OS imaging, patching and licence management</li>
-        <li>Provided first-line support across four engineering departments, handling 150+ requests on peak days during exams, hackathons and workshops</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">Endpoint Management</span><span class="tl-tag">IT Support</span><span class="tl-tag">Networking</span></div>
-    </div>
-
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>IoT Security Intern</h3><div class="tl-org">BSNL, Chennai</div></div>
-        <div class="tl-date">Aug 2021</div>
-      </div>
-      <ul>
-        <li>Worked on live IoT telemetry monitoring using MQTT and LoRaWAN, integrated AWS IoT Core for secure cloud connectivity and analysed traffic in Wireshark</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">IoT</span><span class="tl-tag">MQTT</span><span class="tl-tag">AWS IoT</span><span class="tl-tag">Wireshark</span></div>
-    </div>
-
-  </div>
-</section>
-
-<!-- PROJECTS -->
-<section id="projects" class="fade-in">
-  <div class="section-label">// 04</div>
-  <h2>Projects</h2>
-  <div class="projects-grid">
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">SOC</span><a href="https://github.com/RayaRohith/microsoft-sentinel-soc-lab" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>Microsoft Sentinel SOC Lab</h3>
-      <p>Sentinel SIEM with 4 custom KQL detection rules for brute force, suspicious sign-ins, privilege escalation and lateral movement, mapped to 6 MITRE ATT&amp;CK techniques. Four linked incidents investigated end to end, including containment of a compromised account, plus runbooks and a tuned threshold after a missed alert.</p>
-      <div class="project-card-tags"><span class="tl-tag">Sentinel</span><span class="tl-tag">KQL</span><span class="tl-tag">Defender XDR</span><span class="tl-tag">MITRE ATT&amp;CK</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">NET</span><span class="project-link">Home lab</span></div>
-      <h3>FortiGate Attack-and-Detect Lab</h3>
-      <p>Firewall and IPS lab with FortiGate and FortiAnalyzer. Exploited a Drupal RCE (Drupageddon) with Metasploit from a Kali host, then confirmed the IPS profile detected, logged and attributed the attack end to end.</p>
-      <div class="project-card-tags"><span class="tl-tag">FortiGate</span><span class="tl-tag">IPS</span><span class="tl-tag">Metasploit</span><span class="tl-tag">Kali Linux</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">GOV</span><a href="https://github.com/RayaRohith/ClinRAG-Guard" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>ClinRAG-Guard: Clinical RAG Compliance Monitoring</h3>
-      <p>Open-source framework that checks the knowledge base behind clinical RAG systems before retrieval. Five rule-based monitors (temporal, retraction, scope, diagnostic, provenance) validate content against trusted sources such as NICE, BNF and NHS England, score potential patient harm on a 0 to 4 scale, and map findings to EU AI Act Article 10 and the MHRA AI framework. Pre-registered benchmark across 196 documents: version checks reached 0.995 F1, while a simple one-year date rule missed 23% of outdated drug labels. Preprint in preparation.</p>
-      <div class="project-card-tags"><span class="tl-tag">AI Governance</span><span class="tl-tag">EU AI Act</span><span class="tl-tag">Python</span><span class="tl-tag">RAG</span><span class="tl-tag">Clinical AI</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">SAF</span><span class="project-link">AI Safety Fund</span></div>
-      <h3>Nemesys ICS/OT Adversarial Evaluation</h3>
-      <p>Adversarial evaluation of AI agents controlling industrial control systems, for the AI Safety Fund. Assessed goal misalignment, data leakage and privilege escalation risks, and mapped findings to MITRE ATLAS.</p>
-      <div class="project-card-tags"><span class="tl-tag">AI Safety</span><span class="tl-tag">ICS/OT</span><span class="tl-tag">Adversarial ML</span><span class="tl-tag">MITRE ATLAS</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">PRIV</span><a href="https://github.com/RayaRohith/Thesis" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>Website Fingerprinting on Tor: MSc Dissertation</h3>
-      <p>Measured how well traffic fingerprinting classifiers hold up across Tor Browser versions. Random Forest and Linear SVM classifiers reached 81 to 88% accuracy on stable versions but dropped to around 60% on version 13, suggesting routine browser updates act as a low-cost privacy defence. Supervised by Dr Marc Juarez.</p>
-      <div class="project-card-tags"><span class="tl-tag">Privacy</span><span class="tl-tag">Traffic Analysis</span><span class="tl-tag">Python</span><span class="tl-tag">tshark</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">CTI</span><a href="https://github.com/RayaRohith/osint-threat-intel-platform" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>OSINT Threat Intelligence Platform</h3>
-      <p>Enriches indicators with Shodan, Nmap and CVE/CVSS data to speed up threat triage and prioritise exposed assets.</p>
-      <div class="project-card-tags"><span class="tl-tag">OSINT</span><span class="tl-tag">Shodan</span><span class="tl-tag">CVSS</span><span class="tl-tag">Python</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">DLP</span><a href="https://github.com/RayaRohith/pensionguard-dlp" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>PensionGuard: Microsoft Purview DLP</h3>
-      <p>Data classification and loss prevention for a simulated UK pension provider: 4 sensitivity labels, a custom sensitive information type and a 3-rule DLP policy. Tuning halved false positives, and a UK GDPR breach triage runbook covers the 72-hour ICO assessment.</p>
-      <div class="project-card-tags"><span class="tl-tag">Purview</span><span class="tl-tag">DLP</span><span class="tl-tag">UK GDPR</span><span class="tl-tag">PowerShell</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">VULN</span><a href="https://github.com/RayaRohith/secops-tracker" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>SecOps Tracker</h3>
-      <p>Automated vulnerability triage pipeline that enriches scanner output with CISA KEV and EPSS exploit data, cutting 18,394 findings to 97 prioritised fixes raised as Jira tickets with SLAs.</p>
-      <div class="project-card-tags"><span class="tl-tag">Python</span><span class="tl-tag">Trivy</span><span class="tl-tag">GitHub Actions</span><span class="tl-tag">Jira</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">TPRM</span><a href="https://github.com/RayaRohith/third-party-risk-assessment-toolkit" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>Third-Party Risk Toolkit</h3>
-      <p>Supplier due diligence assessment with 25 weighted questions mapped to ISO 27001 controls. A worked supplier scored 70.6%, triggering escalation under defined risk thresholds.</p>
-      <div class="project-card-tags"><span class="tl-tag">TPRM</span><span class="tl-tag">ISO 27001</span><span class="tl-tag">Python</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">GRC</span><a href="https://github.com/RayaRohith/ISO27001-ISMS-GRC-Portfolio" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>ISO 27001 ISMS Implementation: CloudRise Analytics</h3>
-      <p>Audit-grade ISMS portfolio for a fictional SaaS company: full Annex A documentation, risk register, Statement of Applicability, and an internal audit with CAPA lifecycle and closure evidence.</p>
-      <div class="project-card-tags"><span class="tl-tag">ISO 27001</span><span class="tl-tag">GRC</span><span class="tl-tag">Internal Audit</span><span class="tl-tag">NIST CSF</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">VAPT</span><a href="https://github.com/RayaRohith/web-app-vulnerability-assessment" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>Web Application Vulnerability Assessment</h3>
-      <p>Structured assessment of DVWA and OWASP Juice Shop against the OWASP Top 10 (2021). 10 confirmed findings including SQLi (CVSS 9.9), file upload RCE, broken authentication, XSS, IDOR and CSRF.</p>
-      <div class="project-card-tags"><span class="tl-tag">Burp Suite</span><span class="tl-tag">OWASP</span><span class="tl-tag">CVSS v3.1</span><span class="tl-tag">Nmap</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">ZKP</span><a href="#achievements" class="project-link">DRC 2026</a></div>
-      <h3>Zero-Knowledge Governance</h3>
-      <p>Governance framework combining SMPC and zero-knowledge proofs to audit research integrity without exposing sensitive data. Presented at the Edinburgh Futures Institute, February 2026.</p>
-      <div class="project-card-tags"><span class="tl-tag">ZKP</span><span class="tl-tag">SMPC</span><span class="tl-tag">Cryptography</span><span class="tl-tag">Governance</span></div>
-    </div>
-    <div class="project-card">
-      <div class="project-card-header"><span class="project-icon">ML</span><a href="https://github.com/RayaRohith/Web-Phishing-Detection-using-Machine-Learning" class="project-link" target="_blank">View on GitHub</a></div>
-      <h3>Web Phishing Detection using Machine Learning</h3>
-      <p>Team project classifying phishing URLs from domain identity, URL structure and SSL indicators with a Random Forest model, served through a Flask web app on IBM Cloud (AICTE / IBM project).</p>
-      <div class="project-card-tags"><span class="tl-tag">Python</span><span class="tl-tag">Scikit-learn</span><span class="tl-tag">Flask</span><span class="tl-tag">IBM Cloud</span></div>
-    </div>
-  </div>
-</section>
-
-<!-- SKILLS -->
-<section id="skills" class="fade-in">
-  <div class="section-label">// 05</div>
-  <h2>Skills</h2>
-  <div class="skills-grid">
-    <div class="skill-group">
-      <div class="skill-group-title">Security Operations</div>
-      <ul class="skill-list">
-        <li>Microsoft Sentinel (SIEM)</li><li>Defender XDR / EDR</li><li>SentinelOne EDR</li><li>Splunk</li>
-        <li>KQL Detection Rules</li><li>Incident Triage and Response</li><li>MITRE ATT&amp;CK</li><li>Qualys VMDR</li><li>Wireshark / Nmap</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Identity and Email Defense</div>
-      <ul class="skill-list">
-        <li>Entra ID (Azure AD)</li><li>Microsoft 365 Security</li><li>Sign-in Log Investigation</li>
-        <li>Phishing Analysis</li><li>Email Headers (SPF, DKIM, DMARC)</li><li>Conditional Access</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">AI Security</div>
-      <ul class="skill-list">
-        <li>LLM Evaluation</li><li>OWASP LLM Top 10</li><li>MITRE ATLAS</li><li>Prompt Injection Defence</li>
-        <li>RAG Pipelines</li><li>Agentic AI Risks</li><li>NIST AI RMF</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">GRC and Compliance</div>
-      <ul class="skill-list">
-        <li>ISO 27001 / 27002</li><li>NIST CSF 2.0</li><li>EU AI Act</li><li>UK GDPR</li>
-        <li>Risk Register and SoA</li><li>Internal Audit (CAPA)</li><li>SOC 2 Control Mapping</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Offensive Security</div>
-      <ul class="skill-list">
-        <li>Burp Suite</li><li>OWASP Top 10</li><li>Web Application VA</li>
-        <li>Metasploit</li><li>Kali Linux</li><li>FortiGate / IPS</li><li>OSINT / Shodan</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Languages and Tools</div>
-      <ul class="skill-list">
-        <li>Python</li><li>KQL / SPL</li><li>Bash / PowerShell</li><li>SQL</li>
-        <li>JavaScript / React</li><li>Git / GitHub</li><li>Docker</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">Cloud and Infrastructure</div>
-      <ul class="skill-list">
-        <li>Microsoft Azure</li><li>AWS</li><li>Google Cloud Platform</li>
-        <li>Windows / Linux / macOS</li><li>Networking (TCP/IP, DNS, TLS)</li>
-      </ul>
-    </div>
-    <div class="skill-group">
-      <div class="skill-group-title">ML and Data</div>
-      <ul class="skill-list">
-        <li>Scikit-learn</li><li>TensorFlow / Keras</li><li>Pandas / NumPy</li>
-        <li>Anomaly Detection</li><li>Traffic Classification</li><li>Power BI</li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<!-- RESEARCH AND ACHIEVEMENTS -->
-<section id="achievements" class="fade-in">
-  <div class="section-label">// 06</div>
-  <h2>Research_and_Achievements</h2>
-
-  <div class="conf-card">
-    <img src="images/DRS.jpg" alt="Digital Research Conference 2026" onerror="this.style.display='none'" />
-    <div>
-      <div class="conf-card-label">Conference Speaker</div>
-      <h3>Digital Research Conference 2026</h3>
-      <p>Edinburgh Futures Institute, University of Edinburgh, 26 February 2026. Lightning talk on Zero-Knowledge Governance: Auditing Research Integrity in Secure Multi-Party Computation (SMPC), in the session on Ethics, Security and Integrity in Digital Research chaired by Professor John Vines.</p>
-      <div class="conf-meta">
-        <span class="conf-badge">ZKP</span><span class="conf-badge">SMPC</span><span class="conf-badge">Research Integrity</span><span class="conf-badge">Cryptographic Governance</span>
-      </div>
-    </div>
-  </div>
-
-  <div class="achievements-list">
-    <div class="achievement-item">
-      <span class="achievement-icon purple">IEEE</span>
-      <div class="achievement-text"><strong>IEEE ICONSTEM 2024.</strong> A Comparative Study of Ad-Hoc Networks for Hybrid Protocol Development.<a href="http://dx.doi.org/10.1109/ICONSTEM60960.2024.10568744" target="_blank">View Paper</a></div>
-    </div>
-    <!-- TODO: add the ICACITE paper title and DOI link -->
-    <div class="achievement-item">
-      <span class="achievement-icon purple">IEEE</span>
-      <div class="achievement-text"><strong>IEEE ICACITE 2023.</strong> Conference publication from undergraduate research.</div>
-    </div>
-    <div class="achievement-item">
-      <span class="achievement-icon">AWARD</span>
-      <div class="achievement-text"><strong>The Edinburgh Award (Students as Change Agents).</strong> Worked with Eildon Housing Association, Scottish Borders Housing Association and South of Scotland Enterprise on a live net-zero retrofit brief.</div>
-    </div>
-    <div class="achievement-item">
-      <span class="achievement-icon">AWARD</span>
-      <div class="achievement-text"><strong>Runner-Up, Techgium Hackathon by L&amp;T.</strong> AI-driven aerospace maintenance forecasting at a national-level challenge hosted by Larsen and Toubro.</div>
-    </div>
-    <div class="achievement-item">
-      <span class="achievement-icon">AWARD</span>
-      <div class="achievement-text"><strong>Runner-Up, Smart India Hackathon (ARSENICS).</strong> Wearable obstacle detection system for visually impaired prosthetic limb users. University-level runner-up.</div>
-    </div>
-    <div class="achievement-item">
-      <span class="achievement-icon grey">LEAD</span>
-      <div class="achievement-text"><strong>Class Representative, 4 Years.</strong> Elected by a cohort of 65 students at Rajalakshmi Engineering College. Organised a Cisco-led cryptography workshop and co-led a national symposium with 2,000+ participants.</div>
-    </div>
-    <div class="achievement-item">
-      <span class="achievement-icon grey">ED</span>
-      <div class="achievement-text"><strong>Chief Editor, ElComm Magazine 2022.</strong> Led editorial strategy, content selection and design for the department magazine.</div>
-    </div>
-  </div>
-</section>
-
-<!-- CERTIFICATIONS -->
-<section id="certifications" class="fade-in">
-  <div class="section-label">// 07</div>
-  <h2>Certifications</h2>
-  <div class="certs-grid">
-    <div class="cert-card">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">🛡️</span><span>ISO/IEC 27001:2022 Lead Implementer (ICDFA, 2026)</span>
-    </div>
-    <div class="cert-card">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">🔬</span><span>Anthropic Cyber Verification Program (Approved Researcher, 2026)</span>
-    </div>
-    <div class="cert-card">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">⚖️</span><span>Cybersecurity, AI and Governance (Columbia University, 2026)</span>
-    </div>
-    <a href="https://www.credly.com/badges/be2a5061-3e4b-4901-bf68-900b36722241/linked_in?t=romyoc" class="cert-card" target="_blank">
-      <img src="images/MITRE ATT&CK.png" alt="MITRE" /><span>MITRE ATT&amp;CK Foundations (AttackIQ)</span>
-    </a>
-    <a href="https://www.linkedin.com/learning/certificates/881a80e7afa41ca26bbf442a14f30b782fe66619fcd2fe0cb48a717b864793d6" class="cert-card" target="_blank">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">🤖</span><span>AI for Cybersecurity (LinkedIn Learning)</span>
-    </a>
-    <div class="cert-card">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">🔐</span><span>Certified Ethical Hacking Essentials (EC-Council)</span>
-    </div>
-    <a href="https://www.credly.com/badges/3bbae55e-b0cc-496c-97ff-60242ec3ec7d/public_url" class="cert-card" target="_blank">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">☁️</span><span>AWS Academy Cloud Foundations</span>
-    </a>
-    <div class="cert-card">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">☁️</span><span>VTF Cloud Security Bootcamp (GCP)</span>
-    </div>
-    <div class="cert-card">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">🌐</span><span>Cisco Cyber Security Essentials</span>
-    </div>
-    <div class="cert-card">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">☁️</span><span>Google Cloud Infrastructure (4-Course Series)</span>
-    </div>
-    <a href="https://www.credly.com/badges/8408bb0a-5ad5-4d7c-b514-209ebb6e7bdd/public_url" class="cert-card" target="_blank">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">🖧</span><span>VMware Network Virtualization Concepts</span>
-    </a>
-    <div class="cert-card" style="border-style:dashed;">
-      <span style="font-size:1.6rem;display:block;margin-bottom:0.3rem;">⏳</span><span>In progress: Microsoft SC-200, CompTIA Security+, Fortinet NSE 4</span>
-    </div>
-  </div>
+    <div class="folio"><span>Raya Rohith Yadav</span><span>Introduction</span><span>01 / 07</span></div>
+  </div></div>
 </section>
 
 <!-- EDUCATION -->
-<section id="education" class="fade-in">
-  <div class="section-label">// 08</div>
-  <h2>Education</h2>
-  <div class="timeline">
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>MSc Cyber Security, Privacy and Trust</h3><div class="tl-org">The University of Edinburgh (NCSC-certified programme)</div></div>
-        <div class="tl-date">2023 to 2025</div>
-      </div>
-      <ul>
-        <li>Dissertation: Quantifying the Effectiveness of Targeted Website Fingerprinting on Tor Browser (see Experience)</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">Privacy</span><span class="tl-tag">Machine Learning</span><span class="tl-tag">Cryptography</span><span class="tl-tag">Threat Detection</span></div>
+<section id="education">
+  <div class="band"><div class="wrap fade">
+    <div class="eyebrow">Background</div>
+    <h2>Education</h2>
+  </div></div>
+  <div class="panel"><div class="wrap">
+    <div class="edu fade">
+      <article class="card ecard">
+        <div class="yr">2023 to 2025</div>
+        <h3>MSc Cyber Security, Privacy and Trust</h3>
+        <div class="org">The University of Edinburgh · NCSC-certified programme</div>
+        <p>Dissertation: <b>Quantifying the Effectiveness of Targeted Website Fingerprinting on Tor Browser</b>, supervised by Dr Marc Juarez.</p>
+        <div class="chips"><span>Privacy</span><span>Applied cryptography</span><span>Machine learning</span><span>Threat detection</span></div>
+      </article>
+      <article class="card ecard">
+        <div class="yr">2019 to 2023</div>
+        <h3>BEng Electronics and Communication Engineering</h3>
+        <div class="org">Rajalakshmi Engineering College, Anna University · Chennai</div>
+        <p>CGPA 8.34/10. Thesis on hybrid MANET routing, <b>published at IEEE ICONSTEM 2024</b>.</p>
+        <div class="chips"><span>Networks</span><span>Embedded systems</span><span>Wireless communication</span></div>
+      </article>
     </div>
-    <div class="tl-item">
-      <div class="tl-meta">
-        <div><h3>BEng Electronics and Communication Engineering</h3><div class="tl-org">Rajalakshmi Engineering College, Anna University, Chennai</div></div>
-        <div class="tl-date">2019 to 2023</div>
-      </div>
-      <ul>
-        <li>CGPA 8.34/10 (UK 2:1 equivalent)</li>
-        <li>Thesis: Hybrid Routing Protocol for MANETs using NS2 simulation, achieving a 99.61% packet delivery rate (published at IEEE ICONSTEM 2024)</li>
-      </ul>
-      <div class="tl-tags"><span class="tl-tag">Network Protocols</span><span class="tl-tag">Embedded Systems</span><span class="tl-tag">Wireless Communication</span></div>
-    </div>
-  </div>
+    <div class="folio"><span>Raya Rohith Yadav</span><span>Education</span><span>02 / 07</span></div>
+  </div></div>
 </section>
 
-<!-- CODING PROFILES -->
-<section id="coding" class="fade-in">
-  <div class="section-label">// 09</div>
-  <h2>Coding_Profiles</h2>
-  <div class="coding-grid">
-    <a href="https://tryhackme.com/p/rohith.raya" class="coding-card" target="_blank">
-      <img src="images/Tryhackme.png" alt="TryHackMe" /><span>TryHackMe: SOC / Red Team</span>
-    </a>
-    <a href="https://www.interviewbit.com/profile/yij1wwni_w/" class="coding-card" target="_blank">
-      <img src="images/ib.png" alt="InterviewBit" /><span>InterviewBit: University Rank 1</span>
-    </a>
-    <a href="https://leetcode.com/u/rohithraya09/" class="coding-card" target="_blank">
-      <img src="images/leetcode.png" alt="LeetCode" /><span>LeetCode</span>
-    </a>
-  </div>
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="band"><div class="wrap fade">
+    <div class="eyebrow">Selected work</div>
+    <h2>Projects</h2>
+    <p>AI security research, security operations labs and governance work.</p>
+  </div></div>
+  <div class="panel"><div class="wrap">
+
+    <article class="card feature fade">
+      <div>
+        <div class="eyebrow" style="color:var(--accent)">Flagship research</div>
+        <h3>ClinRAG-Guard</h3>
+        <p>Clinical AI assistants are only as safe as the documents they retrieve. ClinRAG-Guard is a pre-registered benchmark testing how well different checks catch outdated and retracted sources in a clinical knowledge base before they reach the model.</p>
+        <div class="status"><i></i>Currently running the retraction arm</div>
+        <div class="links">
+          <a href="https://github.com/RayaRohith/ClinRAG-Guard" class="pill dark sm" target="_blank" rel="noopener">View on GitHub</a>
+          <a href="https://osf.io/2zcy7" class="pill sm" target="_blank" rel="noopener">OSF pre-registration</a>
+        </div>
+      </div>
+      <div class="tiles">
+        <div><b>98</b><span>DailyMed drug-label pairs in the staleness arm</span></div>
+        <div><b>1.000</b><span>Recall from version checks, precision 0.990</span></div>
+        <div><b>23</b><span>Outdated labels missed by a simple one-year date rule</span></div>
+        <div><b>600</b><span>Papers in the retraction arm, 300 retracted and 300 controls</span></div>
+      </div>
+    </article>
+
+    <div class="pgrid" id="pgrid"></div>
+
+    <div class="eyebrow" style="margin-top:44px">More projects</div>
+    <div class="more fade" id="more"></div>
+
+    <div class="folio"><span>Raya Rohith Yadav</span><span>Projects</span><span>03 / 07</span></div>
+  </div></div>
+</section>
+
+<!-- RESEARCH -->
+<section id="research">
+  <div class="band"><div class="wrap fade">
+    <div class="eyebrow">Research &amp; talks</div>
+    <h2>Published and <span class="script">presented</span></h2>
+  </div></div>
+  <div class="panel"><div class="wrap">
+    <div class="rgrid fade">
+      <article class="card rcard">
+        <a class="img" href="https://lnkd.in/p/epK2AhuK" target="_blank" rel="noopener"><img src="images/DRS.jpg" alt="Digital Research Conference 2026 speaker card for Raya Rohith Yadav" /></a>
+        <div class="body">
+          <div class="eyebrow">Conference talk · 26 Feb 2026</div>
+          <h3>Zero-Knowledge Governance: Auditing Research Integrity in SMPC</h3>
+          <p>Lightning talk at the Digital Research Conference, Edinburgh Futures Institute, in the session on Ethics, Security and Integrity in Digital Research chaired by Professor John Vines.</p>
+          <a class="textlink" href="https://lnkd.in/p/epK2AhuK" target="_blank" rel="noopener">See the post on LinkedIn →</a>
+        </div>
+      </article>
+      <article class="card rcard">
+        <div class="ph"><b>IEEE</b><span>ICONSTEM 2024</span></div>
+        <div class="body">
+          <div class="eyebrow">Publication · 2024</div>
+          <h3>A Comparative Study of Ad-Hoc Networks for Hybrid Protocol Development</h3>
+          <p>Hybrid MANET routing protocol evaluated in NS2 against three baselines, with a 99.61% packet delivery rate.</p>
+          <a class="textlink" href="https://doi.org/10.1109/ICONSTEM60960.2024.10568744" target="_blank" rel="noopener">Read the paper →</a>
+        </div>
+      </article>
+      <article class="card rcard">
+        <div class="ph" style="background:#1D3247"><b>Tor</b><span>MSc dissertation</span></div>
+        <div class="body">
+          <div class="eyebrow">Dissertation · 2025</div>
+          <h3>Targeted Website Fingerprinting on Tor Browser</h3>
+          <p>Classifiers identified sites at 81% and a user's browser configuration at 86 to 88%, with results varying across Tor releases.</p>
+          <a class="textlink" href="https://github.com/RayaRohith/Thesis" target="_blank" rel="noopener">View the code →</a>
+        </div>
+      </article>
+    </div>
+    <div class="folio"><span>Raya Rohith Yadav</span><span>Research &amp; talks</span><span>04 / 07</span></div>
+  </div></div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="band"><div class="wrap fade">
+    <div class="eyebrow">Experience</div>
+    <h2>Where I've worked</h2>
+  </div></div>
+  <div class="panel"><div class="wrap">
+    <div class="tl fade" id="tl"></div>
+    <div class="folio"><span>Raya Rohith Yadav</span><span>Experience</span><span>05 / 07</span></div>
+  </div></div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="band"><div class="wrap fade">
+    <div class="eyebrow">Toolkit</div>
+    <h2>Skills &amp; <span class="script">certifications</span></h2>
+  </div></div>
+  <div class="panel"><div class="wrap">
+    <div class="cols fade">
+      <div class="col"><h4>AI security</h4><ul><li>LLM evaluation and red-teaming</li><li>Prompt injection and data leakage</li><li>RAG knowledge base integrity</li><li>OWASP LLM Top 10</li><li>MITRE ATLAS</li></ul></div>
+      <div class="col"><h4>Security operations</h4><ul><li>Microsoft Sentinel and KQL</li><li>Defender XDR, SentinelOne, Splunk</li><li>Incident triage and response</li><li>Entra ID sign-in investigation</li><li>MITRE ATT&amp;CK</li></ul></div>
+      <div class="col"><h4>Governance &amp; privacy</h4><ul><li>ISO/IEC 27001:2022</li><li>EU AI Act and NIST AI RMF</li><li>UK GDPR</li><li>Risk registers and internal audit</li><li>Microsoft Purview DLP</li></ul></div>
+      <div class="col"><h4>Testing &amp; research</h4><ul><li>Burp Suite and OWASP Top 10</li><li>Metasploit, Kali, FortiGate IPS</li><li>Pre-registered benchmarks</li><li>Traffic analysis with tshark</li><li>scikit-learn classifiers</li></ul></div>
+      <div class="col"><h4>Code &amp; cloud</h4><ul><li>Python, KQL, SQL</li><li>Bash and PowerShell</li><li>JavaScript and React</li><li>Git and Docker</li><li>Azure, AWS, GCP</li></ul></div>
+      <div class="col"><h4>Certifications</h4><ul>
+        <li>ISO/IEC 27001:2022 Lead Implementer</li>
+        <li>Anthropic Cyber Verification Program</li>
+        <li>Cybersecurity, AI &amp; Governance, Columbia</li>
+        <li><a href="https://www.credly.com/badges/be2a5061-3e4b-4901-bf68-900b36722241/linked_in?t=romyoc" target="_blank" rel="noopener">MITRE ATT&amp;CK Foundations</a></li>
+        <li><a href="https://www.credly.com/badges/3bbae55e-b0cc-496c-97ff-60242ec3ec7d/public_url" target="_blank" rel="noopener">AWS Cloud Foundations</a></li>
+        <li class="wip">Fortinet NSE 4, January 2027</li>
+      </ul></div>
+    </div>
+    <div class="folio"><span>Raya Rohith Yadav</span><span>Skills &amp; certifications</span><span>06 / 07</span></div>
+  </div></div>
+</section>
+
+<!-- COMMUNITY -->
+<section id="community">
+  <div class="band"><div class="wrap fade">
+    <div class="eyebrow">Leadership &amp; volunteering</div>
+    <h2>Live events <span class="script">and community</span></h2>
+  </div></div>
+  <div class="panel"><div class="wrap">
+
+    <article class="card tedx fade">
+      <a class="img" href="https://lnkd.in/p/e2hGqp3a" target="_blank" rel="noopener"><img src="images/tedx.jpg" alt="TEDxLeith Alchemy team and audience behind the Leith letters" /></a>
+      <div class="body">
+        <div class="logo-row"><img src="images/logos/ted.png" alt="TED logo" /><div class="eyebrow">TEDxLeith · 2026</div></div>
+        <h3>Co-Production and Experience Manager</h3>
+        <p>Produced "Alchemy", an independently organised TEDx event in Leith. Ran AV, venue logistics, sponsor delivery and ticketing, and led the volunteer team on the day.</p>
+        <div class="mini"><div><b>100</b><span>Attendees</span></div><div><b>11</b><span>Speakers</span></div><div><b>15</b><span>Volunteers</span></div></div>
+        <a class="textlink" href="https://lnkd.in/p/e2hGqp3a" target="_blank" rel="noopener">See the event on LinkedIn →</a>
+      </div>
+    </article>
+
+    <div class="cgrid fade">
+      <article class="card ccard">
+        <div class="logo-row"><img src="images/logos/enactus.png" alt="Enactus logo" /><img src="images/logos/rotaract.png" alt="Rotaract logo" /><div class="eyebrow">Undergraduate</div></div>
+        <h3>Volunteering with Enactus and Rotaract</h3>
+        <p>Worked on society-led events through my undergraduate years, contributing to causes that support education and better lives in the community.</p>
+        <p>With Enactus, co-designed the <b>D.E.L. eco-friendly laptop</b>, a low-cost laptop powered by a student's own smartphone for students left without one during COVID.</p>
+      </article>
+      <article class="card ccard">
+        <div class="eyebrow">University of Edinburgh · 2024</div>
+        <h3>Students as Change Agents</h3>
+        <p>Multidisciplinary team on a live net-zero retrofit brief for Eildon and Scottish Borders Housing Associations and South of Scotland Enterprise. Awarded the Edinburgh Award.</p>
+      </article>
+      <article class="card ccard">
+        <div class="eyebrow">EUSA venues · Edinburgh</div>
+        <h3>Team Leader</h3>
+        <p>Leading teams and shifts across Edinburgh University Students' Association venues, including their busiest nights of the year.</p>
+      </article>
+    </div>
+
+    <ul class="honours fade">
+      <li><b>Runner-up, L&amp;T Techgium Hackathon</b>AI-driven aerospace maintenance forecasting</li>
+      <li><b>Runner-up, Smart India Hackathon</b>Wearable obstacle detection for visually impaired users</li>
+      <li><b>Class Representative, four years</b>Organised a Cisco cryptography workshop and a 2,000-person symposium</li>
+    </ul>
+    <div class="folio"><span>Raya Rohith Yadav</span><span>Leadership &amp; volunteering</span><span>07 / 07</span></div>
+  </div></div>
 </section>
 
 <!-- CONTACT -->
-<section id="contact" class="fade-in">
-  <div class="section-label">// 10</div>
-  <h2>Contact</h2>
-  <div class="contact-grid">
-    <a href="mailto:rayarohith09@gmail.com" class="contact-card">
-      <span class="contact-icon">EMAIL</span>
-      <div class="contact-text"><span class="contact-label">Email</span><span class="contact-value">rayarohith09@gmail.com</span></div>
-    </a>
-    <a href="https://www.linkedin.com/in/raya-rohith-yadav-b71206204/" class="contact-card" target="_blank">
-      <span class="contact-icon">LI</span>
-      <div class="contact-text"><span class="contact-label">LinkedIn</span><span class="contact-value">raya-rohith-yadav</span></div>
-    </a>
-    <a href="https://github.com/RayaRohith" class="contact-card" target="_blank">
-      <span class="contact-icon">GH</span>
-      <div class="contact-text"><span class="contact-label">GitHub</span><span class="contact-value">RayaRohith</span></div>
-    </a>
-    <div class="contact-card">
-      <span class="contact-icon">LOC</span>
-      <div class="contact-text"><span class="contact-label">Based in</span><span class="contact-value">Edinburgh, UK. Immediate start</span></div>
+<section id="contact" class="close">
+  <div class="wrap fade">
+    <div class="eyebrow">Get in touch</div>
+    <h2 style="margin-top:14px">Let's talk<span class="script">and build something people can trust</span></h2>
+    <a class="mail" href="mailto:rayarohith09@gmail.com">rayarohith09@gmail.com</a>
+    <div class="links">
+      <a href="https://www.linkedin.com/in/raya-rohith-yadav-b71206204/" class="pill" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://github.com/RayaRohith" class="pill" target="_blank" rel="noopener">GitHub</a>
     </div>
+    <p style="margin-top:22px;color:var(--muted);font-size:14px">Edinburgh, UK · open to relocation</p>
   </div>
 </section>
 
-<footer>
-  <span>raya@rohith</span>:~$ Built with intention. Edinburgh, 2026.
-</footer>
+<footer><div class="wrap"><span>© 2026 Raya Rohith Yadav</span><span>Edinburgh, UK</span></div></footer>
 
-<script src="js/animations.js"></script>
+<script>
+/* ===== Edit these lists to update the site ===== */
+// Project cards: k = two highlight tiles [value, label]
+const CARDS = [
+  { cat:"AI safety · Privacy", badge:"In progress", live:true, t:"Child-appropriate LLM interface",
+    d:"Interface-layer guardrails that make AI tools safer for children: age-adapted explanations, safety filters and parental visibility, designed against the ICO Age Appropriate Design Code.",
+    k:[["ICO","Age Appropriate Design Code"],["3","Layers: explanation, safety, visibility"]], stack:"LLM APIs · Python" },
+  { cat:"AI security", badge:"Contributor", t:"Nemesys ICS/OT adversarial evaluation",
+    d:"Adversarial evaluation of AI agents controlling industrial systems for the AI Safety Fund, probing agent hijacking, memory poisoning and privilege escalation.",
+    k:[["ICS/OT","AI agents in industrial control"],["ATLAS","Findings mapped to MITRE ATLAS"]], stack:"Adversarial ML · MITRE ATLAS" },
+  { cat:"Security operations", badge:"GitHub", t:"Microsoft Sentinel SOC lab",
+    d:"Detections, investigations and runbooks end to end, including containment of a compromised account and a threshold tuned after a missed alert.",
+    k:[["4","Custom KQL detection rules"],["6","MITRE ATT&CK techniques covered"]], stack:"Sentinel · KQL · Defender XDR", link:"https://github.com/RayaRohith/microsoft-sentinel-soc-lab" },
+  { cat:"Vulnerability management", badge:"GitHub", t:"SecOps Tracker",
+    d:"Triage pipeline that enriches scanner output with CISA KEV and EPSS exploit data and raises SLA-tracked Jira tickets for the fixes that matter.",
+    k:[["18,394","Scanner findings in"],["97","Prioritised fixes out"]], stack:"Python · Trivy · GitHub Actions · Jira", link:"https://github.com/RayaRohith/secops-tracker" },
+  { cat:"Offensive security", badge:"GitHub", t:"Web application vulnerability assessment",
+    d:"Structured assessment of DVWA and OWASP Juice Shop against the OWASP Top 10, covering SQL injection, file upload RCE, XSS, IDOR and CSRF.",
+    k:[["10","Confirmed findings"],["9.9","Highest CVSS score, SQL injection"]], stack:"Burp Suite · Nmap · CVSS v3.1", link:"https://github.com/RayaRohith/web-app-vulnerability-assessment" },
+  { cat:"GRC", badge:"GitHub", t:"ISO 27001 ISMS: CloudRise Analytics",
+    d:"Audit-ready information security management system for a fictional SaaS company, traceable from risk register to audit finding to closure.",
+    k:[["Annex A","Full control documentation and SoA"],["CAPA","Internal audit with closure evidence"]], stack:"ISO 27001:2022 · NIST CSF", link:"https://github.com/RayaRohith/ISO27001-ISMS-GRC-Portfolio" }
+];
+const MORE = [
+  { t:"PensionGuard: Purview DLP", m:"Microsoft Purview · PowerShell · UK GDPR", d:"Four sensitivity labels, a custom sensitive information type and a three-rule DLP policy for a simulated UK pension provider. Tuning halved false positives, with a 72-hour ICO breach triage runbook.", link:"https://github.com/RayaRohith/pensionguard-dlp" },
+  { t:"Third-party risk toolkit", m:"Python · ISO 27001", d:"25 weighted supplier questions mapped to ISO 27001 controls. A worked supplier scored 70.6%, triggering escalation under defined thresholds.", link:"https://github.com/RayaRohith/third-party-risk-assessment-toolkit" },
+  { t:"FortiGate attack-and-detect lab", m:"FortiGate · FortiAnalyzer · Metasploit · Kali", d:"Exploited a Drupal RCE (Drupageddon) with Metasploit from a Kali host, then confirmed the FortiGate IPS profile detected, logged and attributed the attack." },
+  { t:"OSINT threat intelligence platform", m:"Python · Shodan · CVSS", d:"Enriches indicators with Shodan, Nmap and CVE/CVSS data to prioritise exposed assets during triage.", link:"https://github.com/RayaRohith/osint-threat-intel-platform" },
+  { t:"Phishing URL detection", m:"scikit-learn · Flask · IBM Cloud", d:"Team project with IBM: a Random Forest classifier over domain, URL structure and SSL signals, served through a Flask app on IBM Cloud.", link:"https://github.com/RayaRohith/Web-Phishing-Detection-using-Machine-Learning" }
+];
+const JOBS = [
+  { now:true, t:"AI Training Consultant", o:"iMerit Technology · Remote", w:"Feb 2026 to present",
+    d:["Evaluated 2,000+ LLM responses for harmful content, unsafe behaviour and sensitive data leakage against a risk taxonomy, holding a 90%+ quality score","Mapped findings to OWASP LLM Top 10 and MITRE ATLAS in reproducible notes used for model safety training"] },
+  { now:true, t:"Independent Security Researcher", o:"ClinRAG-Guard and security labs", w:"Nov 2025 to present",
+    d:["Lead researcher on ClinRAG-Guard, a pre-registered clinical RAG benchmark","Built Sentinel, FortiGate and GRC labs, and wrote AI governance documentation aligned to NIST AI RMF, ISO 27001 and the EU AI Act"] },
+  { t:"Cyber Security Intern", o:"Hacktify Cyber Security · Remote", w:"Feb to Mar 2025",
+    d:["Triaged Microsoft Defender XDR alerts and escalated suspicious sign-ins across client Microsoft 365 tenants","Cut threat assessment time by 40% with a Python tool enriching indicators from four threat intelligence APIs"] },
+  { t:"Cyber Security Intern", o:"IBM, via AICTE · Remote", w:"Nov 2024 to Jan 2025",
+    d:["Designed an AI-based malware detection system in Python, scikit-learn and TensorFlow","Trained anomaly detection on Wireshark captures, with alerting dashboards in Power BI"] },
+  { t:"Business Operations and IT Administrator", o:"JR Traders · Part-time", w:"Jan 2023 to Nov 2025",
+    d:["Managed joiner, mover and leaver access for email, financial and order systems under least privilege","Kept procurement, stock and GST records audit-ready"] },
+  { t:"IT Lab Coordinator", o:"Rajalakshmi Engineering College · Part-time", w:"Jan 2022 to Jun 2023",
+    d:["Maintained 200+ workstations, switches and embedded hardware through imaging, patching and licensing","First-line support for four departments, up to 150 requests on peak days"] },
+  { t:"IoT Security Intern", o:"BSNL, Chennai", w:"Aug 2021",
+    d:["Live IoT telemetry monitoring over MQTT and LoRaWAN, with AWS IoT Core and Wireshark analysis"] }
+];
+
+/* ===== render ===== */
+const esc=s=>s.replace(/&(?!amp;)/g,"&amp;");
+document.getElementById("pgrid").innerHTML = CARDS.map(c=>`
+  <article class="card pcard fade">
+    <div class="top"><div class="eyebrow">${esc(c.cat)}</div><span class="badge${c.live?" live":""}">${c.badge}</span></div>
+    <h3>${esc(c.t)}</h3>
+    <p>${esc(c.d)}</p>
+    <div class="tiles">${c.k.map(([v,l])=>`<div><b>${esc(v)}</b><span>${esc(l)}</span></div>`).join("")}</div>
+    <div class="foot"><span class="stack">${esc(c.stack)}</span>${c.link?`<a class="textlink" href="${c.link}" target="_blank" rel="noopener">View on GitHub →</a>`:""}</div>
+  </article>`).join("");
+document.getElementById("more").innerHTML = MORE.map(x=>`
+  <div class="item"><button aria-expanded="false"><span><h3>${esc(x.t)}</h3><span class="meta">${esc(x.m)}</span></span><span class="badge">${x.link?"GitHub":"Lab"}</span><span class="chev"></span></button>
+  <div class="drop"><div><p>${esc(x.d)}${x.link?` <a href="${x.link}" target="_blank" rel="noopener">View on GitHub →</a>`:""}</p></div></div></div>`).join("");
+document.getElementById("tl").innerHTML = JOBS.map(j=>`
+  <div class="job${j.now?" now":""}"><div class="row"><h3>${esc(j.t)}</h3><span class="when">${j.w}</span></div>
+  <div class="org">${esc(j.o)}</div><ul>${j.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul></div>`).join("");
+
+document.addEventListener("click",e=>{
+  const b=e.target.closest(".item>button"); if(!b) return;
+  const it=b.parentElement, open=!it.classList.contains("open");
+  it.classList.toggle("open",open); b.setAttribute("aria-expanded",open);
+});
+const nav=document.getElementById("nav");
+addEventListener("scroll",()=>nav.classList.toggle("scrolled",scrollY>10),{passive:true});
+const io=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting){en.target.classList.add("in");io.unobserve(en.target)}}),{threshold:.06});
+document.querySelectorAll(".fade").forEach(el=>io.observe(el));
+const links=[...document.querySelectorAll(".menu a")];
+const so=new IntersectionObserver(es=>es.forEach(en=>{if(en.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+en.target.id))}),{rootMargin:"-40% 0px -55% 0px"});
+document.querySelectorAll("section[id]").forEach(s=>so.observe(s));
+</script>
 </body>
 </html>
